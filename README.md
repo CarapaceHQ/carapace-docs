@@ -31,15 +31,35 @@ That package will capture request and auth telemetry from an Express app, align 
 - [`carapace-playground`](https://github.com/CarapaceHQ/carapace-playground): local demo app and suspicious-vs-normal traffic examples
 - [`carapace-docs`](https://github.com/CarapaceHQ/carapace-docs): public docs, quick starts, and architecture overviews
 
+## Quick Start
+
+1. In `carapace-playground`, run `npm run dev`.
+2. In a second shell, run `npm run scenario:normal`.
+3. Run `npm run scenario:suspicious`.
+4. Inspect `GET /inspect/events` or `GET /inspect/summary`.
+
+The local demo proves the first loop:
+
+- an API receives traffic
+- `@carapacehq/express` emits first-slice telemetry
+- `carapace-detection-rules` evaluates that telemetry locally
+- Carapace returns score, flags, reasons, and action
+
+## First-Slice Architecture
+
+`carapace-schemas` -> `carapace-js` -> `carapace-detection-rules` -> `carapace-playground` -> `carapace-docs`
+
+Operationally, the first policy path is:
+
+1. request enters the protected API
+2. middleware emits normalized events
+3. the starter rule pack scores the event sequence
+4. policy headers and `policy_action` are emitted
+5. the playground inspection endpoints explain the result
+
 ## Current State
 
-The repo surfaces are live. The `draft-source/` directory contains extracted material that still needs cleanup before it becomes polished public documentation.
-
-## Near-Term Milestones
-
-1. Publish a concise quick start for the first local demo loop.
-2. Add docs for the first supported event set and starter rules.
-3. Keep the public docs aligned with the narrow first implementation slice.
+The first local demo loop is implemented. The remaining work in this repo is polishing the public docs site source and tightening contribution guidance.
 
 ## License
 
