@@ -19,9 +19,9 @@ The first slice is intentionally narrow:
 
 ## First Package
 
-The first package target is `@carapacehq/express`.
+The first package is `@carapacehq/express`.
 
-That package will capture request and auth telemetry from an Express app, align it with the shared schemas, and hand it to local scoring and policy hooks.
+That package captures request and auth telemetry from an Express app, aligns it with the shared schemas, and hands it to local scoring and policy hooks.
 
 ## Repo Map
 
