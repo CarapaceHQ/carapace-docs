@@ -15,13 +15,14 @@ The first slice is intentionally narrow:
 - shared event schemas for AI-facing API telemetry
 - JavaScript middleware that emits normalized events
 - transparent starter rules that flag suspicious behavior
-- a local-first demo loop that shows detections and policy actions
+- agent action receipts that explain detections and policy actions
+- a local-first demo loop that shows receipts for normal and suspicious traffic
 
 ## First Package
 
 The first package is `@carapacehq/express`.
 
-That package captures request and auth telemetry from an Express app, aligns it with the shared schemas, and hands it to local scoring and policy hooks.
+That package captures request and auth telemetry from an Express app, aligns it with the shared schemas, hands it to local scoring and policy hooks, and produces agent action receipts.
 
 ## Repo Map
 
@@ -33,19 +34,28 @@ That package captures request and auth telemetry from an Express app, aligns it 
 
 ## Quick Start
 
-1. Clone `carapace-playground`.
-2. Run `npm install`.
+The current pre-publish quick start uses sibling checkouts because the packages are not published yet:
+
+```text
+workspace/
+  carapace-js/
+  carapace-detection-rules/
+  carapace-playground/
+```
+
+1. Clone `carapace-js`, `carapace-detection-rules`, and `carapace-playground` as siblings.
+2. In `carapace-playground`, run `npm install`.
 3. Run `npm run dev`.
 4. In a second shell, run `npm run scenario:normal`.
 5. Run `npm run scenario:suspicious`.
-6. Inspect `GET /inspect/events` or `GET /inspect/summary`.
+6. Inspect `GET /inspect/events`, `GET /inspect/summary`, or `GET /inspect/receipts`.
 
 The local demo proves the first loop:
 
 - an API receives traffic
 - `@carapacehq/express` emits first-slice telemetry
 - `carapace-detection-rules` evaluates that telemetry locally
-- Carapace returns score, flags, reasons, and action
+- Carapace returns score, flags, reasons, action, and an agent action receipt
 
 ## First-Slice Architecture
 
@@ -57,7 +67,13 @@ Operationally, the first policy path is:
 2. middleware emits normalized events
 3. the starter rule pack scores the event sequence
 4. policy headers and `policy_action` are emitted
-5. the playground inspection endpoints explain the result
+5. an `agent_action_receipt` records the observed events, rule hits, score, reasons, and policy action
+6. the playground inspection endpoints explain the result
+
+## Agent Action Receipts
+
+Receipts are the copyable evidence artifact for the current Carapace loop.
+See [`site/agent-action-receipts.md`](site/agent-action-receipts.md).
 
 ## Current State
 
