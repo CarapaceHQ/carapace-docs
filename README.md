@@ -33,10 +33,12 @@ That package captures request and auth telemetry from an Express app, aligns it 
 
 ## Quick Start
 
-1. In `carapace-playground`, run `npm run dev`.
-2. In a second shell, run `npm run scenario:normal`.
-3. Run `npm run scenario:suspicious`.
-4. Inspect `GET /inspect/events` or `GET /inspect/summary`.
+1. Clone `carapace-playground`.
+2. Run `npm install`.
+3. Run `npm run dev`.
+4. In a second shell, run `npm run scenario:normal`.
+5. Run `npm run scenario:suspicious`.
+6. Inspect `GET /inspect/events` or `GET /inspect/summary`.
 
 The local demo proves the first loop:
 
@@ -59,7 +61,8 @@ Operationally, the first policy path is:
 
 ## Current State
 
-The first local demo loop is implemented. The remaining work in this repo is polishing the public docs site source and tightening contribution guidance.
+The first local demo loop is implemented and locally verified.
+The next documentation work is to turn this README into a small public docs site, then use outside developer feedback to clarify any confusing setup, rule, or policy language.
 
 ## License
 
