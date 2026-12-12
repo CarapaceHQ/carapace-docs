@@ -51,7 +51,7 @@ git -C carapace-js checkout --detach 85096207fcd1d302309a653dd170551dabfdc55b
 git clone https://github.com/CarapaceHQ/carapace-detection-rules.git
 git -C carapace-detection-rules checkout --detach 016b346858495a8f6c4f96948bbe66c31605809a
 git clone https://github.com/CarapaceHQ/carapace-playground.git
-git -C carapace-playground checkout --detach d449c1c52da82b6e5f7fa47ccc47a76f200cd8b2
+git -C carapace-playground checkout --detach 6373358c303c32238c6f2e5193ef336c0f4b3ffe
 cd carapace-playground
 npm install
 npm run dev
@@ -66,7 +66,7 @@ workspace/
   carapace-playground/
 ```
 
-Leave the terminal running. Open [Action receipts](http://127.0.0.1:4421/inspect/receipts) and choose **Run normal**, then **Run suspicious**. Inspect the HTTP response beside the policy action and expand any rule for the evidence behind its score. Run one scenario at a time. Each run resets shared demo data, including velocity counters. See the [playground guide for this revision](https://github.com/CarapaceHQ/carapace-playground/blob/d449c1c52da82b6e5f7fa47ccc47a76f200cd8b2/README.md#development) for the inspection endpoints and demo limits.
+Leave the terminal running. Open [Action receipts](http://127.0.0.1:4421/inspect/receipts) and choose **Run normal**, then **Run suspicious**. Inspect the HTTP response beside the policy action and expand any rule for the evidence behind its score. Run one scenario at a time. Each run resets shared demo data, including velocity counters. See the [playground guide for this revision](https://github.com/CarapaceHQ/carapace-playground/blob/6373358c303c32238c6f2e5193ef336c0f4b3ffe/README.md#development) for the inspection endpoints and demo limits.
 
 Alternatively, run these commands in a second terminal in the `carapace-playground` directory:
 
