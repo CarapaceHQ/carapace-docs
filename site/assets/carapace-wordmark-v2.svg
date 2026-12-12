@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 684 150" width="684" height="150" role="img" aria-labelledby="name">
+  <title id="name">Carapace</title>
+  <g transform="translate(11.5 10.5)" fill="#142f40" fill-rule="evenodd">
+    <path d="M96 18 82 31C74 22 65 18 54 18 35 18 21 31 21 51S35 84 54 84C65 84 75 79 82 71L96 84C86 96 72 103 53 103 23 103 0 81 0 51S23 0 54 0C72 0 86 6 96 18Z"/>
+    <path id="a" transform="translate(102)" d="M5 35C14 28 26 24 40 24 61 24 73 34 73 56V101H54V92C49 99 41 103 29 103 11 103 1 93 1 80 1 65 12 57 33 57H53V55C53 45 47 40 35 40 26 40 18 43 12 48ZM53 70H35C25 70 21 73 21 79S26 89 34 89C43 89 50 84 53 77Z"/>
+    <path transform="translate(190)" d="M0 26H19V39C24 29 34 24 47 24V43C29 41 20 50 20 65V101H0Z"/>
+    <use xlink:href="#a" x="140"/>
+    <path transform="translate(330)" d="M0 26H19V36C25 28 34 24 45 24 67 24 83 40 83 63.5S67 103 45 103C34 103 26 99 20 92V129H0ZM19.5 63.5C19.5 77 28.5 86 41 86S62.5 77 62.5 63.5 53.5 41 41 41 19.5 50 19.5 63.5Z"/>
+    <use xlink:href="#a" x="319"/>
+    <path transform="translate(505)" d="M73 39 60 51C55 44 49 41 42 41 29 41 20 50 20 63.5S29 86 42 86C50 86 56 82 60 76L73 88C66 98 55 103 41 103 17 103 0 86 0 63.5S17 24 41 24C55 24 66 29 73 39Z"/>
+    <path transform="translate(583)" d="M77 70H20C22 81 31 87 44 87 52 87 59 84 65 78L75 90C68 98 57 103 43 103 17 103 0 86 0 63.5 0 41 17 24 40 24 62 24 78 40 78 64ZM20 57H59C58 47 50 39 40 39S22 46 20 57Z"/>
+  </g>
+</svg>

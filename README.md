@@ -1,6 +1,11 @@
 # carapace-docs
 
-![Carapace](site/assets/carapace-logo.png)
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="site/assets/carapace-logo-v2-reverse.png">
+    <img src="site/assets/carapace-logo-v2.png" alt="Carapace" width="520">
+  </picture>
+</p>
 
 Public documentation source for the Carapace ecosystem.
 
@@ -34,7 +39,25 @@ That package captures request and auth telemetry from an Express app, aligns it 
 
 ## Quick Start
 
-The current pre-publish quick start uses sibling checkouts because the packages are not published yet:
+This quick start uses the December 12, 2026 demo. The three checkouts below pin compatible versions of the middleware, rules and playground. Git will report a detached HEAD in each directory. That is expected when checking out a specific revision.
+
+Use Git, Node.js 24.x, npm 11.x and an available local port 4421. Check versions with `git --version`, `node --version` and `npm --version`.
+
+From an empty working directory:
+
+```bash
+git clone https://github.com/CarapaceHQ/carapace-js.git
+git -C carapace-js checkout --detach 85096207fcd1d302309a653dd170551dabfdc55b
+git clone https://github.com/CarapaceHQ/carapace-detection-rules.git
+git -C carapace-detection-rules checkout --detach 016b346858495a8f6c4f96948bbe66c31605809a
+git clone https://github.com/CarapaceHQ/carapace-playground.git
+git -C carapace-playground checkout --detach d449c1c52da82b6e5f7fa47ccc47a76f200cd8b2
+cd carapace-playground
+npm install
+npm run dev
+```
+
+Keep the resulting directories as siblings:
 
 ```text
 workspace/
@@ -43,12 +66,18 @@ workspace/
   carapace-playground/
 ```
 
-1. Clone `carapace-js`, `carapace-detection-rules`, and `carapace-playground` as siblings.
-2. In `carapace-playground`, run `npm install`.
-3. Run `npm run dev`.
-4. In a second shell, run `npm run scenario:normal`.
-5. Run `npm run scenario:suspicious`.
-6. Inspect `GET /inspect/events`, `GET /inspect/summary`, or `GET /inspect/receipts`.
+Leave the terminal running. Open [Action receipts](http://127.0.0.1:4421/inspect/receipts) and choose **Run normal**, then **Run suspicious**. Inspect the HTTP response beside the policy action and expand any rule for the evidence behind its score. Run one scenario at a time. Each run resets shared demo data, including velocity counters. See the [playground guide for this revision](https://github.com/CarapaceHQ/carapace-playground/blob/d449c1c52da82b6e5f7fa47ccc47a76f200cd8b2/README.md#development) for the inspection endpoints and demo limits.
+
+Alternatively, run these commands in a second terminal in the `carapace-playground` directory:
+
+```bash
+npm run scenario:normal
+npm run scenario:suspicious
+```
+
+Normal traffic returns HTTP 200 with score 0, policy `allow` and no rule matches. The suspicious chat returns HTTP 429 with policy `block`. The three rules contribute 120 points, capped at 100. The terminal prints a concise explanation. Append `-- --json` to either command for the original JSON fields, including the response payload and headers.
+
+Read [events](http://127.0.0.1:4421/inspect/events), [summary](http://127.0.0.1:4421/inspect/summary) or [receipts](http://127.0.0.1:4421/inspect/receipts?format=json) as JSON. Inspection leaves the captured evidence unchanged. Stop the server with Ctrl+C.
 
 The local demo proves the first loop:
 
@@ -75,10 +104,11 @@ Operationally, the first policy path is:
 Receipts are the copyable evidence artifact for the current Carapace loop.
 See [`site/agent-action-receipts.md`](site/agent-action-receipts.md).
 
+This legacy demo enforces a pre-dispatch `block` with HTTP 429; it has no shadow-mode option. A `rate_limit` label does not itself throttle requests. Receipts are retained in process memory, up to 200 records by default, and disappear on restart or reset. Their legacy `policy.applied` field is always `true`; it is not independent host confirmation or an execution outcome. Request-supplied network attributes are not authenticated identity, and a rule match is not proof of malicious intent.
+
 ## Current State
 
-The first local demo loop is implemented and locally verified.
-The next documentation work is to turn this README into a small public docs site, then use outside developer feedback to clarify any confusing setup, rule, or policy language.
+The first local demo loop is implemented. The current work is release readiness and outside developer validation of setup and comprehension. New observation contracts, receipt lifecycle semantics, and semantic tool integrations remain future work; the existing receipt is not the revised `carapace.receipt.v0.1` profile.
 
 ## License
 
