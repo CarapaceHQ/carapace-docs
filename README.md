@@ -39,7 +39,7 @@ That package captures request and auth telemetry from an Express app, aligns it 
 
 ## Quick Start
 
-This quick start uses the December 12, 2026 demo. The three checkouts below pin compatible versions of the middleware, rules and playground. Git will report a detached HEAD in each directory. That is expected when checking out a specific revision.
+This quick start uses the December 13, 2026 demo. The three checkouts below pin compatible versions of the middleware, rules and playground. Git will report a detached HEAD in each directory. That is expected when checking out a specific revision.
 
 Use Git, Node.js 24.x, npm 11.x and an available local port 4421. Check versions with `git --version`, `node --version` and `npm --version`.
 
@@ -47,11 +47,11 @@ From an empty working directory:
 
 ```bash
 git clone https://github.com/CarapaceHQ/carapace-js.git
-git -C carapace-js checkout --detach 85096207fcd1d302309a653dd170551dabfdc55b
+git -C carapace-js checkout --detach fd6bbd2c5f2e175a677e54049e944ef1b5b56c7b
 git clone https://github.com/CarapaceHQ/carapace-detection-rules.git
-git -C carapace-detection-rules checkout --detach 016b346858495a8f6c4f96948bbe66c31605809a
+git -C carapace-detection-rules checkout --detach 0dbaa67aa4d47b34cf753b3ded12063b0a3fb146
 git clone https://github.com/CarapaceHQ/carapace-playground.git
-git -C carapace-playground checkout --detach 6373358c303c32238c6f2e5193ef336c0f4b3ffe
+git -C carapace-playground checkout --detach aca3e2556b1c3ca901b97f2ee16ce6a8a3b6cef4
 cd carapace-playground
 npm install
 npm run dev
@@ -66,7 +66,7 @@ workspace/
   carapace-playground/
 ```
 
-Leave the terminal running. Open [Action receipts](http://127.0.0.1:4421/inspect/receipts) and choose **Run normal**, then **Run suspicious**. Inspect the HTTP response beside the policy action and expand any rule for the evidence behind its score. Run one scenario at a time. Each run resets shared demo data, including velocity counters. See the [playground guide for this revision](https://github.com/CarapaceHQ/carapace-playground/blob/6373358c303c32238c6f2e5193ef336c0f4b3ffe/README.md#development) for the inspection endpoints and demo limits.
+Leave the terminal running. Open [Action receipts](http://127.0.0.1:4421/inspect/receipts) and choose **Run normal**, then **Run suspicious**. Inspect the HTTP response beside the policy action and expand any rule for the evidence behind its score. Run one scenario at a time. Each run resets shared demo data, including velocity counters. See the [playground guide for this revision](https://github.com/CarapaceHQ/carapace-playground/blob/aca3e2556b1c3ca901b97f2ee16ce6a8a3b6cef4/README.md#development) for the inspection endpoints and demo limits.
 
 Alternatively, run these commands in a second terminal in the `carapace-playground` directory:
 
@@ -112,4 +112,8 @@ The first local demo loop is implemented. The current work is release readiness 
 
 ## License
 
-Apache-2.0
+The original documentation, examples and site code in this repository are licensed under the [Apache License, Version 2.0](LICENSE) (`Apache-2.0`).
+
+**Brand assets.** Carapace reserves all rights in its original shield, logos, wordmarks and other brand artwork. The Apache grant excludes these assets. Use your own branding for a fork. Section 6 of the license explains how you may identify the origin of the software.
+
+Third-party materials retain their own terms. See [contribution guidance](CONTRIBUTING.md) before submitting changes.
